@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _10Activity1
+{
+    public class User
+    {
+        private string user_id;
+        protected string user_password;
+
+        public User(string id, string pass)
+        {
+            user_id = id;
+            user_password = pass;
+        }
+
+        public bool verifyLogin(string id, string pass)
+        {
+            return user_id.Equals(id) && user_password.Equals(pass);
+        }
+
+        public virtual void updatePassword(string newPassword)
+        {
+            user_password = newPassword;
+            Console.WriteLine("User password updated successfully!");
+        }
+
+        public string getUserID() => user_id;
+        public string getPassword() => user_password;
+    }
+}
